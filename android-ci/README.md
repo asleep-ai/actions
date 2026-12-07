@@ -131,6 +131,7 @@ pick-runner ─▶ primary ─────────▶ fallback ────�
 | `release-build-on-push` | `false` | Whether a push to the source branch or to a maintenance branch `release/<major>.x` runs the release build too. `false`, the default: it is skipped there, because [`android-qa.yml`](#the-check-a-release-requires) builds the release variant of every such push and a release requires its check next to `result`. Set `true` in a repository that does not call `android-qa.yml`, and take `qa / built` out of the `required-checks` of the version bump and of the release. See [Skipped builds](#skipped-builds). |
 | `source-branch` | `''` | The branch releases are cut from. Empty means the repository's default branch. Read only to tell which pushes `android-qa.yml` builds, for `release-build-on-push`. |
 | `checkout-submodules` | `false` | `submodules` of `actions/checkout` in the Gradle jobs: `false`, `true` or `recursive`. Anything but `false` checks out with `GIT_TOKEN`. |
+| `checkout-lfs` | `false` | Download Git LFS objects in the Gradle build checkouts. Opt in for bundled model or other LFS assets; metadata-only and code-style jobs keep their regular checkout. The existing checkout token and permissions are unchanged. |
 | `local-properties` | `''` | Lines of `NAME=value` appended to `local.properties` in the Gradle jobs. See [local.properties](#localproperties). |
 | `paths-ignore` | see below | Glob patterns, one per line. See [Skipped builds](#skipped-builds). |
 | `code-style-timeout-minutes` | `10` | Timeout of the `code-style` job. |
@@ -593,6 +594,7 @@ plan ─▶ primary / build ─▶ fallback / build ─▶ publish
 | `java-version` | `17` | JDK version for the build. |
 | `java-distribution` | `temurin` | JDK distribution for `actions/setup-java`. |
 | `checkout-submodules` | `false` | `submodules` of `actions/checkout` in the build: `false`, `true` or `recursive`. Anything but `false` checks out with `GIT_TOKEN`. |
+| `checkout-lfs` | `false` | Download Git LFS objects in the Gradle build checkouts. Opt in for bundled model or other LFS assets; metadata-only and code-style jobs keep their regular checkout. The existing checkout token and permissions are unchanged. |
 | `local-properties-secrets` | `''` | Names of secrets and variables, separated by whitespace or commas, written to `local.properties` under their own names. |
 | `required-secrets` | `''` | Names of secrets and variables that must not be empty and are not written to `local.properties`, such as `SENTRY_AUTH_TOKEN`. |
 | `gradle-args` | `''` | Extra Gradle arguments for `./gradlew ciRelease`, split on whitespace without glob expansion. The build already gets `-PciVersionName`, `-PciVersionCode` and `-PciBuildKind`. |
@@ -1042,6 +1044,7 @@ A repository can build apps with applicationIds of their own from one branch, on
 | `java-version` | `17` | JDK version for the build. |
 | `java-distribution` | `temurin` | JDK distribution for `actions/setup-java`. |
 | `checkout-submodules` | `false` | `submodules` of `actions/checkout` in the build: `false`, `true` or `recursive`. Anything but `false` checks out with `GIT_TOKEN`. |
+| `checkout-lfs` | `false` | Download Git LFS objects in the Gradle build checkouts. Opt in for bundled model or other LFS assets; metadata-only and code-style jobs keep their regular checkout. The existing checkout token and permissions are unchanged. |
 | `local-properties-secrets` | `''` | Names of secrets and variables, separated by whitespace or commas, written to `local.properties` under their own names. |
 | `required-secrets` | `''` | Names of secrets and variables that must not be empty and are not written to `local.properties`. |
 | `gradle-args` | `''` | Extra Gradle arguments for `./gradlew ciQa`, split on whitespace without glob expansion. The build already gets `-PciVersionName`, `-PciVersionCode` and `-PciBuildKind`. |

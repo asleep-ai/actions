@@ -2442,7 +2442,7 @@ def test_the_artifact_is_kept_only_for_a_run_that_can_be_finished(publish, check
 def test_inputs_and_outputs(entry):
     call = trigger(entry)
     assert list(call["inputs"]) == [
-        "runner-labels", "fallback-runs-on", "environment", "java-version", "java-distribution", "checkout-submodules",
+        "runner-labels", "fallback-runs-on", "environment", "java-version", "java-distribution", "checkout-submodules", "checkout-lfs",
         "local-properties-secrets", "required-secrets", "gradle-args", "apk-directory", "asset-pattern", "expected-cert-sha256",
         "build-tools-version", "sentry-upload", "source-branch", "version", "next-version", "label", "sequence-offset",
         "version-code-scheme", "version-code-floor", "required-checks", "checks-timeout-minutes",

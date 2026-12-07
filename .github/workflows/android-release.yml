@@ -84,6 +84,13 @@ on:
         required: false
         type: string
         default: 'false'
+      checkout-lfs:
+        description: >-
+          Download Git LFS objects in the Gradle build checkouts. Metadata-only
+          and code-style jobs do not download LFS objects.
+        required: false
+        type: boolean
+        default: false
       local-properties-secrets:
         description: >-
           Names of secrets and variables, separated by whitespace or commas.
@@ -784,6 +791,7 @@ jobs:
       java-version: ${{ inputs.java-version }}
       java-distribution: ${{ inputs.java-distribution }}
       checkout-submodules: ${{ inputs.checkout-submodules }}
+      checkout-lfs: ${{ inputs.checkout-lfs }}
       local-properties-secrets: ${{ inputs.local-properties-secrets }}
       required-secrets: ${{ inputs.required-secrets }}
       gradle-args: ${{ inputs.gradle-args }}
@@ -826,6 +834,7 @@ jobs:
       java-version: ${{ inputs.java-version }}
       java-distribution: ${{ inputs.java-distribution }}
       checkout-submodules: ${{ inputs.checkout-submodules }}
+      checkout-lfs: ${{ inputs.checkout-lfs }}
       local-properties-secrets: ${{ inputs.local-properties-secrets }}
       required-secrets: ${{ inputs.required-secrets }}
       gradle-args: ${{ inputs.gradle-args }}

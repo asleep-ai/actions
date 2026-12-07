@@ -1069,6 +1069,7 @@ def test_the_checkout_is_the_tag_and_keeps_no_token(build, entry):
         "ref": "${{ inputs.ref }}",
         "token": "${{ inputs.checkout-submodules != 'false' && secrets.GIT_TOKEN || github.token }}",
         "submodules": "${{ inputs.checkout-submodules }}",
+        "lfs": "${{ inputs.checkout-lfs }}",
         "persist-credentials": False,
     }
     # A release is checked out by its tag, as a tag: a branch of the same name is not built.
@@ -3686,6 +3687,8 @@ def test_readme_lists_every_input_with_its_default(entry):
     assert [name for name, _ in rows] == list(inputs), "the table follows the order of the workflow file"
     for name, shown in rows:
         default = inputs[name]["default"]
+        if isinstance(default, bool):
+            default = str(default).lower()
         # A default of several lines is shown line by line.
         assert shown == ("`''`" if default == "" else "<br>".join(f"`{line}`" for line in str(default).splitlines())), name
     for name in trigger(entry)["secrets"]:

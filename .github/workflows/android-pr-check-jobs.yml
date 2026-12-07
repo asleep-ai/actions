@@ -52,6 +52,9 @@ on:
       checkout-submodules:
         required: true
         type: string
+      checkout-lfs:
+        required: true
+        type: boolean
       local-properties:
         required: false
         type: string
@@ -214,6 +217,7 @@ jobs:
         with:
           token: ${{ inputs.checkout-submodules != 'false' && secrets.GIT_TOKEN || github.token }}
           submodules: ${{ inputs.checkout-submodules }}
+          lfs: ${{ inputs.checkout-lfs }}
           fetch-depth: 2
           persist-credentials: false
 
@@ -505,6 +509,7 @@ jobs:
         with:
           token: ${{ inputs.checkout-submodules != 'false' && secrets.GIT_TOKEN || github.token }}
           submodules: ${{ inputs.checkout-submodules }}
+          lfs: ${{ inputs.checkout-lfs }}
           fetch-depth: 2
           persist-credentials: false
 

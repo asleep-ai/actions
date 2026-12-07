@@ -124,6 +124,13 @@ on:
         required: false
         type: string
         default: 'false'
+      checkout-lfs:
+        description: >-
+          Download Git LFS objects in the Gradle build checkouts. Metadata-only
+          and code-style jobs do not download LFS objects.
+        required: false
+        type: boolean
+        default: false
       local-properties:
         description: >-
           Lines of NAME=value written to local.properties in the Gradle jobs,
@@ -262,6 +269,7 @@ jobs:
       release-build-on-push: ${{ inputs.release-build-on-push }}
       source-branch: ${{ inputs.source-branch }}
       checkout-submodules: ${{ inputs.checkout-submodules }}
+      checkout-lfs: ${{ inputs.checkout-lfs }}
       local-properties: ${{ inputs.local-properties }}
       paths-ignore: ${{ inputs.paths-ignore }}
       code-style-timeout-minutes: ${{ inputs.code-style-timeout-minutes }}
@@ -305,6 +313,7 @@ jobs:
       release-build-on-push: ${{ inputs.release-build-on-push }}
       source-branch: ${{ inputs.source-branch }}
       checkout-submodules: ${{ inputs.checkout-submodules }}
+      checkout-lfs: ${{ inputs.checkout-lfs }}
       local-properties: ${{ inputs.local-properties }}
       paths-ignore: ${{ inputs.paths-ignore }}
       code-style-timeout-minutes: ${{ inputs.code-style-timeout-minutes }}

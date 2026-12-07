@@ -338,6 +338,15 @@ def test_gradle_job_checkout(jobs, job):
     # GIT_TOKEN only where submodules need it: the job token reads the repository itself.
     assert checkout["token"] == "${{ inputs.checkout-submodules != 'false' && secrets.GIT_TOKEN || github.token }}"
     assert checkout["submodules"] == "${{ inputs.checkout-submodules }}"
+    assert checkout["lfs"] == "${{ inputs.checkout-lfs }}"
+
+
+@pytest.mark.parametrize("name", [ENTRY, "android-qa.yml", "android-release.yml"])
+def test_lfs_download_is_opt_in_for_calling_repositories(name):
+    option = trigger(load(name))["inputs"]["checkout-lfs"]
+    assert option["type"] == "boolean"
+    assert option["default"] is False
+    assert option["required"] is False
 
 
 # --- the plan step: which changes need a build ---------------------------------

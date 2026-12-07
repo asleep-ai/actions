@@ -79,6 +79,9 @@ on:
       checkout-submodules:
         required: true
         type: string
+      checkout-lfs:
+        required: true
+        type: boolean
       local-properties-secrets:
         required: false
         type: string
@@ -354,6 +357,7 @@ jobs:
           ref: ${{ inputs.ref }}
           token: ${{ inputs.checkout-submodules != 'false' && secrets.GIT_TOKEN || github.token }}
           submodules: ${{ inputs.checkout-submodules }}
+          lfs: ${{ inputs.checkout-lfs }}
           persist-credentials: false
 
       # The version and the build were planned for one commit. A tag that
