@@ -348,7 +348,7 @@ jobs:
       # GIT_TOKEN is used only when submodules are checked out: it reaches
       # private ones, and the job token reads the repository itself. No token
       # stays in the clone.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         id: checkout
         with:
           ref: ${{ inputs.ref }}
@@ -374,7 +374,7 @@ jobs:
 
       - name: Set up the JDK
         id: java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: ${{ inputs.java-distribution }}
           java-version: ${{ inputs.java-version }}
@@ -922,7 +922,7 @@ jobs:
       # nothing it produced is saved for other builds to restore.
       - name: Set up Gradle
         id: gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-disabled: true
 
